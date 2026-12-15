@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04110b"><title>AlphaQuantAI | Dashboard</title>
+<style>
+
+:root{--bg:#04100a;--panel:#071a10;--panel2:#0a2416;--line:#16452c;--green:#13e887;--green2:#00b968;--text:#effff5;--muted:#91ad9c;--red:#ff6677;--gold:#f3d16c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 78% -10%,#124529 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:246px;padding:18px 13px;background:linear-gradient(180deg,#06170e,#031009);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;overflow:auto}.logo{display:flex;align-items:center;gap:10px;padding:0 9px 18px;border-bottom:1px solid #153b27}.logo-mark{font-size:38px;font-weight:1000;line-height:1;color:var(--green);text-shadow:0 0 20px #0f8}.logo-name{font-size:20px;font-weight:900;letter-spacing:-.5px}.logo-name span{color:var(--green)}.logo small{display:block;color:#9bb5a5;font-size:10px}.user-mini{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:#0a2115}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#163d29;font-size:22px}.user-row{display:flex;align-items:center;gap:10px}.user-mini small{color:var(--muted)}.nav{display:grid;gap:4px}.nav a{padding:10px 11px;border-radius:10px;color:#d9e9df;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}.nav a:hover,.nav a.active{background:linear-gradient(90deg,#0edc7d,#087a48);color:#001b0d;box-shadow:0 0 17px #00dc7540;font-weight:800}.nav-icon{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:13px 10px;color:#91ad9c;font-size:11px}.main{margin-left:246px;min-height:100vh;padding:0 22px 32px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #153b27}.ticker{display:flex;gap:9px;overflow:hidden;flex:1}.ticker-item{min-width:140px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:#071a10;font-size:11px}.ticker-item b{display:block;font-size:12px}.up{color:var(--green)}.top-actions{display:flex;gap:10px;align-items:center}.icon-btn,.hamb{background:#0a2115;border:1px solid var(--line);color:white;border-radius:11px;padding:9px 12px;cursor:pointer}.hamb{display:none}.content{max-width:1500px;margin:auto;padding-top:20px}.hero{display:grid;grid-template-columns:1.6fr .7fr;gap:16px;align-items:stretch;margin-bottom:16px}.hero-main{position:relative;overflow:hidden;min-height:190px;padding:25px;border:1px solid #147342;border-radius:20px;background:radial-gradient(circle at 78% 45%,#0a6939 0,transparent 28%),linear-gradient(110deg,#062314,#03130b)}.hero-main:after{content:"";position:absolute;right:5%;top:15px;width:170px;height:170px;border-radius:50%;border:1px solid #13e88740;box-shadow:0 0 0 18px #13e8870a,0 0 0 38px #13e88708}.hero h1{font-size:clamp(26px,3vw,40px);line-height:1.08;margin:0 0 8px;max-width:620px}.hero p{color:#b6d1c1;margin:0 0 18px}.features{display:flex;gap:20px;flex-wrap:wrap;color:#d9f5e4;font-size:11px}.features span{color:var(--green);font-weight:800}.profit-box{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102b1c,#06170e);padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center}.profit-box strong{font-size:36px;color:var(--green)}.profit-box small{color:var(--muted)}.status{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #16864e;border-radius:99px;background:#062b18;color:#a6ffcb;font-weight:800;width:max-content}.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #13e88722;animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #13e88708}}.grid{display:grid;grid-template-columns:1.15fr .95fr .85fr;gap:14px}.card{background:linear-gradient(145deg,#0b2417,#06170e);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 10px 32px #0003;min-width:0}.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:9px}.card h2 i{font-style:normal;color:var(--green);font-size:20px}.chart-card{margin-bottom:14px}.chart-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.price{font-size:25px;color:var(--green);font-weight:900}.muted{color:var(--muted)}.chart{width:100%;height:210px;display:block;background:repeating-linear-gradient(0deg,transparent 0 39px,#153524 40px),repeating-linear-gradient(90deg,transparent 0 65px,#153524 66px);border-radius:10px}.chart-tabs{display:flex;gap:5px}.chart-tabs button,.chips button{border:1px solid #28543b;background:#0a2115;color:#dff8e8;border-radius:99px;padding:6px 11px;cursor:pointer}.chart-tabs button.active,.chips button.active{background:var(--green);color:#00200e;font-weight:900}.metric-list{display:grid;gap:0}.metric-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #153b27}.metric-row:last-child{border:0}.metric-row b{color:var(--green)}.field{margin:10px 0}.field label{display:block;color:#bdd4c5;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#04130b;border:1px solid #28543b;border-radius:10px;padding:12px;color:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(100deg,#1df69a,#00a95f);color:#00210f;font-weight:900;cursor:pointer;box-shadow:0 7px 20px #00d87930}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.secondary{background:#102d1d;border:1px solid #286143;color:#dfffea;box-shadow:none}.btn.full{width:100%}.chips{display:flex;gap:6px;flex-wrap:wrap}.activity{display:grid;gap:8px}.activity-row{display:flex;justify-content:space-between;gap:8px;padding:9px;border:1px solid #1a482e;border-radius:10px;background:#06170e;font-size:11px}.tag{color:var(--green);font-weight:800}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick{border:1px solid #1b7749;border-radius:13px;background:#092a19;padding:14px 7px;text-align:center;font-weight:800}.quick span{display:block;font-size:22px;color:var(--green)}.section-title{font-size:23px;margin:4px 0 5px}.section-sub{color:var(--muted);margin:0 0 18px}.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.notice{padding:12px;border:1px solid #66551c;background:#2b2510;color:#e9d99e;border-radius:12px;font-size:12px;margin-top:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #183b28;font-size:12px}th{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:25px}.progress{height:9px;background:#1a3827;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#00a85e,#2aff9e);width:30%}.mobile-drawer{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#0d2b1b;border:1px solid #1a9a58;padding:12px 16px;border-radius:12px;z-index:100;box-shadow:0 10px 30px #0008}.foot{text-align:center;color:#688675;font-size:11px;padding:22px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .55fr}.ticker-item{min-width:120px}}
+@media(max-width:760px){.sidebar{display:none}.main{margin:0;padding:0 12px 90px}.topbar{height:65px}.hamb{display:block;font-size:20px}.ticker{order:3;flex-basis:100%;width:100%}.topbar{flex-wrap:wrap;height:auto;padding:10px 0}.top-actions{margin-left:auto}.ticker-item{min-width:118px}.content{padding-top:14px}.hero{grid-template-columns:1fr}.hero-main{min-height:190px;padding:20px}.hero-main:after{right:-25px;opacity:.5}.profit-box{padding:13px}.profit-box strong{font-size:27px}.grid{grid-template-columns:1fr}.page-grid{grid-template-columns:1fr}.chart{height:185px}.chart-head{align-items:flex-start;flex-direction:column}.quick-grid{grid-template-columns:repeat(3,1fr)}.mobile-drawer{display:block;position:fixed;inset:0;z-index:80;pointer-events:none}.mobile-drawer.open{pointer-events:auto}.drawer-shade{position:absolute;inset:0;background:#0009;opacity:0;transition:.25s}.mobile-drawer.open .drawer-shade{opacity:1}.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(320px,86vw);overflow:auto;background:#06170e;border-left:1px solid #1c7043;padding:17px;transform:translateX(105%);transition:.28s}.mobile-drawer.open .drawer-panel{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.drawer-panel .nav a{padding:12px}.mobile-bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#04150c;border-top:1px solid #1c5936;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}.mobile-bottom a{display:grid;justify-items:center;gap:2px;font-size:10px;color:#a9c2b2;min-width:48px}.mobile-bottom a span{font-size:19px}.mobile-bottom a.active{color:var(--green)}}
+@media(min-width:761px){.mobile-bottom{display:none}}
+
+
+/* Dashboard refinement */
+.dashboard-bottom-grid{align-items:stretch;margin-top:16px}
+.dashboard-bottom-grid>.card{display:flex;flex-direction:column;min-height:285px}
+.dashboard-bottom-grid .card h2{justify-content:flex-start}
+.dashboard-bottom-grid .center-action{display:flex;justify-content:center;align-items:center;width:100%;margin-top:auto;padding-top:16px}
+.dashboard-bottom-grid .center-action .btn{min-width:190px;text-align:center}
+.dashboard-bottom-grid .center-note{text-align:center;line-height:1.55;display:flex;justify-content:center;align-items:center;min-height:58px}
+.wallet-status{text-align:center;padding:12px 10px;border:1px solid #174a30;border-radius:12px;background:#06170e;margin-top:8px}
+.wallet-status strong{display:block;color:var(--green);font-size:15px;margin-top:3px}
+.profit-performance{margin-top:16px}
+.profit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.profit-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.profit-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--green)}
+.profit-chart-wrap{position:relative;margin-top:14px;padding:12px 10px 4px;border:1px solid #173b28;border-radius:13px;background:linear-gradient(180deg,#06180f,#04120b)}
+.profit-chart{width:100%;height:190px;display:block}
+.profit-caption{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-top:8px}
+.performance-empty{margin-top:10px;padding:10px 12px;text-align:center;color:#c5d9cc;background:#0a2115;border:1px solid #1b4b30;border-radius:10px;font-size:12px}
+@media(max-width:760px){
+ .dashboard-bottom-grid>.card{min-height:unset}
+ .dashboard-bottom-grid .center-action{padding-top:12px}
+ .profit-chart{height:165px}
+ .profit-caption{font-size:10px}
+}
+
+
+.global-history{margin-top:16px}
+.history-titlebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #8a6b22;background:#30270e;color:#f2d88e;border-radius:99px;padding:5px 10px;font-size:10px;font-weight:900;letter-spacing:.6px}
+.history-scroll{overflow-x:auto;margin-top:12px;border:1px solid #173b28;border-radius:12px}
+.history-table{width:100%;min-width:760px;border-collapse:collapse}
+.history-table th,.history-table td{padding:12px 13px;text-align:left;border-bottom:1px solid #173b28;white-space:nowrap;font-size:12px}
+.history-table th{background:#0a2115;color:#9eb9a8;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.history-table tr:last-child td{border-bottom:0}
+.country-cell{display:flex;align-items:center;gap:8px}
+.country-flag{font-size:19px}
+.amount-cell{font-weight:800;color:#eafff1}
+.profit-positive{color:var(--green);font-weight:800}
+.txn-type{display:inline-block;border:1px solid #245b3a;background:#0b2b1a;color:#b7f8d0;padding:4px 8px;border-radius:7px;font-size:10px;font-weight:800}
+.time-cell{color:var(--muted)}
+.history-footnote{padding:11px 13px;color:#e8d69b;background:#29230f;border-top:1px solid #66551c;font-size:11px;line-height:1.5}
+@media(max-width:760px){.history-table{min-width:690px}.history-titlebar{align-items:flex-start}}
+
+
+.live-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #16864e;background:#062b18;color:#a6ffcb;border-radius:99px;padding:5px 10px;font-size:10px;font-weight:900;letter-spacing:.6px}
+.live-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#13e887;box-shadow:0 0 0 4px #13e88720;animation:pulse 1.5s infinite}
+
+
+/* =====================================
+   ALPHAQUANTAI - RESPONSIVE FIX
+   Desktop / Tablet / Mobile
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+.main,
+.content,
+.card,
+.grid,
+.page-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main {
+  width: auto;
+}
+
+.content {
+  width: 100%;
+}
+
+/* Dashboard cards */
+.grid {
+  align-items: stretch;
+}
+
+.card {
+  overflow: hidden;
+}
+
+/* Global transaction activity */
+.global-history {
+  width: 100%;
+  min-width: 0;
+}
+
+.history-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+/* Bottom mobile navigation */
+.mobile-bottom {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0;
+  padding: 7px 2px calc(7px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.mobile-bottom a {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 1px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  font-size: clamp(9px, 2.5vw, 11px);
+}
+
+.mobile-bottom a span {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+
+  .main {
+    margin-left: 0 !important;
+    width: 100%;
+    padding: 0 10px 100px;
+  }
+
+  .content {
+    padding: 12px 0 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .grid,
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .chart {
+    width: 100%;
+    height: 180px;
+  }
+
+  .chart-head {
+    flex-wrap: wrap;
+  }
+
+  .chart-tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .quick {
+    min-width: 0;
+    padding: 11px 4px;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .history-scroll {
+    overflow: visible;
+    border: 0;
+  }
+
+  .history-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .history-table thead {
+    display: none;
+  }
+
+  .history-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .history-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 7px;
+    border: 1px solid #17452c;
+    border-radius: 12px;
+    background: #06170e;
+  }
+
+  .history-table td {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 7px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .history-table td:nth-child(1)::before {
+    content: "USERNAME";
+  }
+
+  .history-table td:nth-child(2)::before {
+    content: "COUNTRY";
+  }
+
+  .history-table td:nth-child(3)::before {
+    content: "TRANSACTION";
+  }
+
+  .history-table td:nth-child(4)::before {
+    content: "AMOUNT USED";
+  }
+
+  .history-table td:nth-child(5)::before {
+    content: "PROFIT / LOSS";
+  }
+
+  .history-table td:nth-child(6)::before {
+    content: "TIME";
+  }
+
+  .history-table td::before {
+    color: #91ad9c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+  }
+
+  .country-cell {
+    flex-wrap: wrap;
+  }
+
+  .history-footnote {
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+
+  .mobile-bottom {
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #04150c;
+    border-top: 1px solid #1c5936;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+
+  .main {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .card {
+    padding: 11px;
+  }
+
+  .mobile-bottom a {
+    font-size: 8px;
+  }
+
+  .mobile-bottom a span {
+    font-size: 17px;
+  }
+
+  .quick-grid {
+    gap: 5px;
+  }
+
+  .quick {
+    font-size: 10px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 761px) and (max-width: 1050px) {
+
+  .sidebar {
+    width: 205px;
+  }
+
+  .main {
+    margin-left: 205px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .global-history {
+    grid-column: 1 / -1;
+  }
+}
+
+
+
+/* Smooth one-by-one Global Activity card transitions */
+@keyframes aqActivityExit {
+  0% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-12px); filter: blur(2px); }
+}
+@keyframes aqActivityEnter {
+  0% { opacity: 0; transform: translateY(15px); filter: blur(2px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.activity-card-exit {
+  animation: aqActivityExit .32s ease forwards;
+  pointer-events: none;
+}
+.activity-card-enter {
+  animation: aqActivityEnter .42s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-card-exit, .activity-card-enter { animation: none !important; }
+}
+
+
+/* ==========================================
+   ALPHAQUANTAI NAVBAR FIX
+   Desktop: fixed left sidebar
+   Mobile: fixed bottom navigation
+========================================== */
+
+/* Desktop / laptop navigation */
+@media (min-width: 761px) {
+  .sidebar {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 246px !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    z-index: 1000 !important;
+  }
+
+  .main {
+    margin-left: 246px !important;
+    width: calc(100% - 246px) !important;
+    min-height: 100vh;
+  }
+
+  .mobile-bottom {
+    display: none !important;
+  }
+
+  .mobile-drawer {
+    display: none !important;
+  }
+
+  .hamb {
+    display: none !important;
+  }
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+  .sidebar {
+    display: none !important;
+  }
+
+  .main {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 0 12px calc(86px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .mobile-bottom {
+    display: flex !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 62px;
+    margin: 0 !important;
+    padding: 7px 3px calc(7px + env(safe-area-inset-bottom)) !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    gap: 0 !important;
+    background: #04150c !important;
+    border-top: 1px solid #1c5936 !important;
+    box-shadow: 0 -8px 24px #0008;
+    z-index: 9998 !important;
+  }
+
+  .mobile-bottom a {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 48px;
+    margin: 0 !important;
+    padding: 4px 1px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    color: #a9c2b2;
+    font-size: clamp(8px, 2.5vw, 10px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .mobile-bottom a span {
+    display: block;
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  .mobile-bottom a.active {
+    color: var(--green) !important;
+    font-weight: 900;
+  }
+
+  .hamb {
+    display: block !important;
+  }
+
+  .mobile-drawer {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10000 !important;
+    pointer-events: none;
+  }
+
+  .mobile-drawer.open {
+    pointer-events: auto;
+  }
+
+  .drawer-panel {
+    z-index: 2;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+
+  .drawer-shade {
+    z-index: 1;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .mobile-bottom a {
+    font-size: 7.5px !important;
+  }
+
+  .mobile-bottom a span {
+    font-size: 16px !important;
+  }
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body data-page="dashboard">
+<div id="app"></div>
+<script>
+// Add your Supabase project URL and publishable/anon key here.
+// Never place a service_role key or exchange secret in browser code.
+window.AQ_CONFIG = {
+  supabaseUrl: "https://rsdiskjekpssctbkqiud.supabase.co",
+  supabaseAnonKey: "sb_publishable_Phsly2EjK_5ibK_jvGWlsQ_Xb2T8wIb"
+};
+
+</script><script>
+
+const NAV = [["dashboard.html", "Dashboard", "\u2302"], ["trade.html", "AI Bot Trading", "\u25a3"], ["manual.html", "Manual Trading", "\u2301"], ["spot.html", "Spot Trading", "\u25c8"], ["deposit.html", "Deposit", "\u2193"], ["withdraw.html", "Withdraw", "\u2191"], ["investment.html", "My Investment", "\u25c7"], ["income.html", "Income History", "\u25a4"], ["transactions.html", "Transactions", "\u21c4"], ["referral.html", "Referral Program", "\u2667"], ["rewards.html", "Rewards & Bonuses", "\u2606"], ["reports.html", "Reports", "\u25a5"], ["profile.html", "Profile", "\u25c9"], ["settings.html", "Settings", "\u2699"], ["support.html", "Support", "\u260f"]];
+const page = document.body.dataset.page || "dashboard";
+const $ = (s,root=document)=>root.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let supabaseClient=null, currentUser=null, walletBalance=null;
+function configured(){
+ const cfg = window.AQ_CONFIG;
+ return !!(cfg && typeof cfg.supabaseUrl === "string" &&
+   cfg.supabaseUrl.startsWith("https://") &&
+   typeof cfg.supabaseAnonKey === "string" &&
+   cfg.supabaseAnonKey.length > 20);
+}
+async function initSupabase(){
+ if(!configured()){
+  console.error("Supabase configuration is missing or invalid.");
+  return;
+ }
+ if(!window.supabase?.createClient){
+  console.error("Supabase JavaScript library did not load. Check internet/CDN access.");
+  return;
+ }
+ try{
+  const cfg = window.AQ_CONFIG;
+  supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const {data, error: authError} = await supabaseClient.auth.getUser();
+  if(authError && authError.name !== "AuthSessionMissingError") {
+   console.warn("Supabase auth check:", authError.message);
+  }
+  currentUser = data?.user || null;
+  if(currentUser){
+   const {data:row, error:walletError} = await supabaseClient
+    .from("wallet_balances")
+    .select("balance_usdt")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+   if(walletError) console.warn("Wallet query:", walletError.message);
+   if(row && row.balance_usdt != null) walletBalance = Number(row.balance_usdt);
+  }
+ }catch(e){
+  supabaseClient = null;
+  console.error("Supabase initialization failed:", e.message);
+ }
+}
+function shell(){
+ const navHtml=NAV.map(([href,label,icon])=>`<a href="${href}" class="${page===href.replace('.html','')?'active':''}"><span class="nav-icon">${icon}</span>${label}</a>`).join("");
+ const short=[NAV[0],NAV[1],NAV[2],NAV[3],NAV[8],NAV[12]].map(([href,label,icon])=>`<a href="${href}" class="${page===href.replace('.html','')?'active':''}"><span>${icon}</span>${label}</a>`).join("");
+ return `<div class="shell"><aside class="sidebar"><div class="logo"><div class="logo-mark">A</div><div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div></div><div class="user-mini"><div class="user-row"><div class="avatar">◉</div><div><b>${currentUser?'Welcome back':'Guest User'}</b><br><small>${currentUser?'Account connected':'Sign in to access your account'}</small></div></div></div><nav class="nav">${navHtml}</nav><div class="side-bottom">AlphaQuantAI · Trading involves risk.</div></aside><main class="main"><header class="topbar"><div class="logo"><div class="logo-mark" style="font-size:29px">A</div><div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div></div><div class="ticker" aria-label="Illustrative market prices"><div class="ticker-item"><b>🟡 XAUUSD</b>3,582.46 <span class="up">▲ 0.74%</span></div><div class="ticker-item"><b>🇮🇳 NIFTY50</b>26,115.80 <span class="up">▲ 0.38%</span></div><div class="ticker-item"><b>₿ BTCUSDT</b>96,842.20 <span class="up">▲ 1.92%</span></div><div class="ticker-item"><b>♦ ETHUSDT</b>3,642.35 <span class="up">▲ 1.36%</span></div></div><div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><a class="icon-btn" href="support.html">☏</a><button class="hamb" id="menuOpen" aria-label="Open menu">☰</button></div></header><div class="content" id="content"></div><div class="foot">© AlphaQuantAI · Market figures and preview charts are illustrative unless marked as verified live data · Trading involves risk.</div></main><div class="mobile-drawer" id="drawer"><div class="drawer-shade" id="drawerClose"></div><div class="drawer-panel"><div class="drawer-head"><div class="logo-name">AlphaQuant<span>AI</span></div><button class="icon-btn" id="drawerX">✕</button></div><nav class="nav">${navHtml}</nav></div></div><nav class="mobile-bottom">${short}</nav></div>`;
+}
+function chartSvg(){let bars='';for(let i=0;i<58;i++){let x=8+i*12.4, y=110+Math.sin(i*.42)*28+Math.cos(i*.18)*17, h=8+(i%5)*3, green=Math.sin(i*1.7)>.0;bars+=`<line x1="${x}" y1="${y-13}" x2="${x}" y2="${y+h+9}" stroke="${green?'#18e889':'#ff5269'}" stroke-width="1.5"/><rect x="${x-3.2}" y="${y}" width="6.5" height="${h}" rx="1" fill="${green?'#12d979':'#f0445c'}"/>`;}return `<svg class="chart" viewBox="0 0 740 190" preserveAspectRatio="none"><polyline points="0,145 80,130 160,125 240,104 320,112 400,80 480,101 560,62 640,78 740,70" fill="none" stroke="#e5d52d" stroke-width="2"/><polyline points="0,153 80,141 160,132 240,119 320,121 400,104 480,111 560,92 640,91 740,86" fill="none" stroke="#16e786" stroke-width="2"/>${bars}</svg>`}
+function dashboard(){return `<section class="hero"><div class="hero-main"><div class="status"><i class="pulse"></i> AI BOT CONTROL CENTER</div><h1>AlphaQuantAI<br>AI Bot Trading</h1><p>Next-gen quantitative trading interface</p><div class="features"><div><span>▣</span> AI Engine</div><div><span>ϟ</span> Auto Strategy</div><div><span>⬡</span> Risk Controls</div><div><span>◷</span> 24×7 Monitor</div></div></div><div class="profit-box"><small>Verified trading performance</small><strong>—</strong><small>Performance appears after verified trading records are connected.</small></div></section><section class="card chart-card"><div class="chart-head"><div><b>🟡 XAUUSD　 Gold / US Dollar</b><div class="price">3,582.46 <small class="up">▲ +0.74%</small></div></div><div class="chart-tabs"><button>1M</button><button>5M</button><button class="active">15M</button><button>1H</button><button>4H</button></div></div>${chartSvg()}<small class="muted">Illustrative chart preview — prices are not live market quotes.</small></section><section class="grid dashboard-bottom-grid"><div class="card"><h2><i>▣</i> Start AI Bot Trading</h2><p class="muted">Configure your strategy and submit an activation request.</p><div class="center-action"><a class="btn" href="trade.html">Open AI Bot Trading →</a></div><div class="notice center-note">real interface · Activation requests do not place real exchange orders.</div></div><div class="card"><h2><i>▥</i> Wallet Overview</h2><div class="metric-list"><div class="metric-row"><span>Available wallet</span><b id="walletValue">${walletBalance===null?(supabaseClient?(currentUser?'Wallet details will appear after account setup':'Sign in to view your wallet balance'):'Account services are being prepared'):walletBalance.toFixed(2)+' USDT'}</b></div></div><div class="wallet-status"><span class="muted">Wallet source</span><strong>${supabaseClient?(currentUser?'Account signed in':'Sign in to view your account'):'Account services are being prepared'}</strong></div><div class="center-action"><a class="btn secondary" href="transactions.html">View Transactions</a></div></div><div class="card"><h2><i>◉</i> Quick Actions</h2><div class="quick-grid"><a class="quick" href="deposit.html"><span>↓</span>Deposit</a><a class="quick" href="withdraw.html"><span>↑</span>Withdraw</a><a class="quick" href="referral.html"><span>♧</span>Referral</a><a class="quick" href="reports.html"><span>▥</span>Reports</a><a class="quick" href="profile.html"><span>◉</span>Profile</a><a class="quick" href="support.html"><span>☏</span>Support</a></div></div></section><section class="card profit-performance"><div class="profit-head"><div><h2><i>▥</i> Profit Performance</h2><p class="muted" style="margin:0">Verified account performance overview</p></div><div class="profit-legend"><span><i class="legend-dot"></i> Account P/L</span><span>USDT</span></div></div><div class="profit-chart-wrap"><svg class="profit-chart" viewBox="0 0 900 190" preserveAspectRatio="none" role="img" aria-label="Illustrative profit performance chart, not live account data"><defs><linearGradient id="profitFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#13e887" stop-opacity=".28"/><stop offset="100%" stop-color="#13e887" stop-opacity="0"/></linearGradient></defs><g stroke="#173b28" stroke-width="1"><line x1="0" y1="25" x2="900" y2="25"/><line x1="0" y1="70" x2="900" y2="70"/><line x1="0" y1="115" x2="900" y2="115"/><line x1="0" y1="160" x2="900" y2="160"/></g><path d="M0 132 C70 128 80 119 135 124 S220 106 270 111 S350 91 405 101 S495 78 540 87 S625 61 675 74 S770 46 820 59 S870 40 900 48 L900 170 L0 170Z" fill="url(#profitFill)"/><path d="M0 132 C70 128 80 119 135 124 S220 106 270 111 S350 91 405 101 S495 78 540 87 S625 61 675 74 S770 46 820 59 S870 40 900 48" fill="none" stroke="#13e887" stroke-width="3" stroke-linecap="round"/></svg><div class="profit-caption"><span>Illustrative trend line</span><span>Actual P/L: Not available yet</span></div></div><div class="performance-empty">No verified trading performance is available yet. This chart is a design preview only and does not represent real profit or a guaranteed return.</div></section><section class="card global-history"><div class="history-titlebar"><div><h2><i>🌍</i> Global Transaction Activity</h2><p class="muted" style="margin:0">Example activity shown for interface preview</p></div><span class="real-pill">ACTIVITY PREVIEW</span></div><div class="history-scroll"><table class="history-table"><thead><tr><th>Username</th><th>Country</th><th>Transaction</th><th>Amount Used</th><th>Profit / Loss</th><th>Time</th></tr></thead><tbody id="globalHistoryRows"><tr><td colspan="6" class="empty">Preparing activity preview…</td></tr></tbody></table></div><div class="history-footnote">Interface preview only: the names and figures displayed here are fictional examples, not actual users, payments or trading results. Verified platform records will be shown when available.</div></section>`}
+function trade(){return `<section class="hero"><div class="hero-main"><div class="status"><i class="pulse"></i> BOT CONTROL PANEL</div><h1>AI Bot Trading</h1><p>Configure your strategy and submit an activation request.</p><div class="features"><div><span>▣</span> Strategy Engine</div><div><span>ϟ</span> Signal Monitor</div><div><span>⬡</span> Risk Controls</div></div></div><div class="profit-box"><small>Bot status</small><strong id="botState" style="font-size:24px">INACTIVE</strong><small>Activation is subject to account review and approved trading integration.</small></div></section><section class="grid"><div class="card"><h2><i>▣</i> Start AI Bot Trading</h2><div class="field"><label>Investment amount (USDT)</label><input id="investAmount" type="number" min="1" step="0.01" placeholder="Enter amount"></div><div class="chips"><button data-amount="100">100</button><button data-amount="500">500</button><button data-amount="1000" class="active">1,000</button><button data-amount="5000">5,000</button></div><div class="field"><label>Strategy</label><select id="botStrategy"><option>AI Scalping</option><option>Trend Following</option><option>Conservative Signal</option></select></div><button class="btn full" id="activateBot">Request Bot Activation</button><div class="notice">No guaranteed daily income or fixed return. Submitting this form only creates an activation request. No funds are deducted and no trades are placed. Trading access will begin only after account checks and platform approval.</div></div><div class="card"><h2><i>▥</i> Investment Overview</h2><div class="metric-list"><div class="metric-row"><span>Wallet balance</span><b>${walletBalance===null?'Not yet available':walletBalance.toFixed(2)+' USDT'}</b></div><div class="metric-row"><span>Active investment</span><b>—</b></div><div class="metric-row"><span>Today's verified P/L</span><b>—</b></div><div class="metric-row"><span>Bot runtime</span><b>—</b></div><div class="metric-row"><span>Request status</span><b id="requestStatus">No request</b></div></div></div><div class="card"><h2><i>◉</i> AI Bot Activity</h2><div class="activity"><div class="activity-row"><span>System</span><b class="tag">Ready</b></div><div class="activity-row"><span>Market feed</span><b class="muted">Not yet available</b></div><div class="activity-row"><span>Trade execution</span><b class="muted">Not enabled</b></div><div class="activity-row"><span>Risk controls</span><b class="muted">Setup pending</b></div></div><p class="muted" style="margin-top:14px">This panel shows system readiness only; it does not invent live trades.</p></div></section>`}
+function generic(k){const data={
+manual:["Manual Trading","Manual trade ticket","Choose an instrument and record a paper-trading idea. Live order placement will become available after the exchange integration is approved and configured.",["Instrument","Side","Order type","Quantity"]],
+spot:["Spot Trading","Spot market overview","Live spot orders are not available yet. This page currently provides an overview while exchange services are being configured.",["Trading pair","Order side","Order type","Amount"]],
+deposit:["Deposit","Deposit USDT","Submit a deposit reference for verification. Wallet credit happens only after confirmed receipt.",["Network","Amount (USDT)","Transaction hash"]],
+withdraw:["Withdraw","Withdraw USDT","Withdrawal requests require identity, balance and destination checks.",["Network","Amount (USDT)","Destination wallet address"]],
+investment:["My Investment","Investment records","Verified investments will appear here after the backend is configured.",[]],
+income:["Income History","Verified income","Only verified ledger entries will appear here. No sample profits are fabricated.",[]],
+transactions:["Transactions","Transaction ledger","Your account transaction records will be loaded from the secure backend.",[]],
+referral:["Referral Program","Your referral details","Referral rewards should be credited only after eligible activity is verified.",[]],
+rewards:["Rewards & Bonuses","Rewards center","Eligible rewards will appear here when configured by the platform administrator.",[]],
+reports:["Reports","Performance reports","Reports are based on verified account and trading records.",[]],
+profile:["Profile","Account profile","Sign in to securely view and manage your account profile.",["Full name","Username"]],
+settings:["Settings","Account settings","Manage your preferences and security settings.",["Language","Timezone"]],
+support:["Support","Contact support","Send a support request to the platform team.",["Subject","Email","Message"]]
+}[k];let fields=data[3].map((f,i)=>`<div class="field"><label>${esc(f)}</label>${f==="Network"?'<select><option>TRC20</option><option>BEP20</option><option>ERC20</option></select>':f==="Side"?'<select><option>BUY</option><option>SELL</option></select>':f==="Order type"?'<select><option>Market</option><option>Limit</option></select>':f==="Message"?'<textarea rows="4" placeholder="Write your message"></textarea>':`<input placeholder="${esc(f)}" ${f.includes("Amount")?"type=number min=0 step=0.01":""}>`}</div>`).join("");return `<h1 class="section-title">${data[0]}</h1><p class="section-sub">${data[2]}</p><section class="page-grid"><div class="card"><h2><i>◈</i> ${data[1]}</h2>${fields||'<p class="muted">Your records will appear here once activity is available on your account.</p>'}${fields?'<button class="btn full" id="genericSubmit">Submit Request</button>':''}<div class="notice">Account actions are currently in preview mode. Deposits, withdrawals and trading requests will be enabled after secure account verification and platform approval.</div></div><div class="card"><h2><i>▥</i> Account information</h2><div class="metric-list"><div class="metric-row"><span>Authentication</span><b>${currentUser?'Signed in':(supabaseClient?'Guest session · Sign in to continue':'Not yet available')}</b></div><div class="metric-row"><span>Wallet</span><b>${walletBalance===null?'Unavailable':walletBalance.toFixed(2)+' USDT'}</b></div><div class="metric-row"><span>Record status</span><b>Not configured</b></div></div></div></section>`}
+function timeAgo(value){
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime())) return "Time unavailable";
+ const sec=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));
+ if(sec<60)return "Just now";
+ const min=Math.floor(sec/60); if(min<60)return `${min} min ago`;
+ const hrs=Math.floor(min/60); if(hrs<24)return `${hrs} hr${hrs===1?"":"s"} ago`;
+ const days=Math.floor(hrs/24); return `${days} day${days===1?"":"s"} ago`;
+}
+const DEMO_PEOPLE=[
+ {name:"Alex M.",country:"United States",flag:"🇺🇸"},
+ {name:"Oliver S.",country:"United Kingdom",flag:"🇬🇧"},
+ {name:"Aarav M.",country:"India",flag:"🇮🇳"},
+ {name:"Sofia G.",country:"Spain",flag:"🇪🇸"},
+ {name:"Liam C.",country:"Singapore",flag:"🇸🇬"},
+ {name:"Noah M.",country:"Canada",flag:"🇨🇦"},
+ {name:"Mia W.",country:"Australia",flag:"🇦🇺"},
+ {name:"Lucas S.",country:"Brazil",flag:"🇧🇷"},
+ {name:"Emma K.",country:"Germany",flag:"🇩🇪"},
+ {name:"Yuki T.",country:"Japan",flag:"🇯🇵"},
+ {name:"Amir R.",country:"UAE",flag:"🇦🇪"},
+ {name:"Isabella R.",country:"Italy",flag:"🇮🇹"}
+];
+let aqActivityAnimating = false;
+
+function aqWait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function renderDemoGlobalActivity() {
+  const body = document.getElementById("globalHistoryRows");
+  if (!body || aqActivityAnimating) return;
+
+  aqActivityAnimating = true;
+
+  try {
+    const types = ["Deposit", "Withdrawal", "Bot Investment", "Trade"];
+    const timeLabels = [
+      "Just now", "3 min ago", "12 min ago", "28 min ago",
+      "1 hr ago", "2 hrs ago", "4 hrs ago", "6 hrs ago"
+    ];
+
+    // Fade out existing cards one at a time.
+    const oldCards = Array.from(body.children);
+    for (const card of oldCards) {
+      card.classList.remove("activity-card-enter");
+      card.classList.add("activity-card-exit");
+      await aqWait(115);
+    }
+
+    if (oldCards.length) await aqWait(340);
+    body.replaceChildren();
+
+    // Pick eight different fictional demo profiles.
+    const selectedPeople = [...DEMO_PEOPLE]
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 8);
+
+    // Add each new card with a staggered entrance.
+    for (let i = 0; i < selectedPeople.length; i++) {
+      const person = selectedPeople[i];
+      const amount = (75 + Math.random() * 3925).toFixed(2);
+      const profit = (Math.random() * 34).toFixed(2);
+      const type = types[Math.floor(Math.random() * types.length)];
+
+      const values = [
+        person.name,
+        `${person.flag} ${person.country}`,
+        type,
+        `${amount} USDT`,
+        `+${profit} USDT`,
+        timeLabels[i]
+      ];
+
+      const tr = document.createElement("tr");
+
+      values.forEach((value, index) => {
+        const td = document.createElement("td");
+        const el = document.createElement(index === 0 ? "strong" : "span");
+        el.textContent = value;
+
+        if (index === 2) el.className = "txn-type";
+        if (index === 3) el.className = "amount-cell";
+        if (index === 4) el.className = "profit-positive";
+        if (index === 5) el.className = "time-cell";
+
+        td.appendChild(el);
+        tr.appendChild(td);
+      });
+
+      body.appendChild(tr);
+      tr.classList.add("activity-card-enter");
+      await aqWait(145);
+    }
+
+    const pill = document.querySelector(
+      ".global-history .live-pill, .global-history .-pill"
+    );
+    if (pill) {
+      pill.className = "-pill";
+      pill.textContent = "history-table · SIMULATED";
+    }
+  } finally {
+    aqActivityAnimating = false;
+  }
+}
+
+function renderVerifiedGlobalActivity(rows){
+ const body=document.getElementById("globalHistoryRows");
+ if(!body)return;
+ body.replaceChildren();
+ rows.forEach(item=>{
+  const tr=document.createElement("tr");
+  const cells=[];
+  const name=document.createElement("strong");name.textContent=item.display_name||"User";cells.push(name);
+  const country=document.createElement("span");country.className="country-cell";
+  const flag=document.createElement("span");flag.className="country-flag";flag.textContent=item.country_flag||"🌐";
+  const countryName=document.createElement("span");countryName.textContent=item.country_name||"Country not provided";
+  country.append(flag,countryName);cells.push(country);
+  const type=document.createElement("span");type.className="txn-type";type.textContent=item.activity_type||"Transaction";cells.push(type);
+  const amount=document.createElement("span");amount.className="amount-cell";
+  amount.textContent=item.amount_usdt==null?"—":`${Number(item.amount_usdt).toFixed(2)} USDT`;cells.push(amount);
+  const profit=document.createElement("span");const pnl=Number(item.profit_usdt||0);
+  profit.className=pnl>=0?"profit-positive":"time-cell";
+  profit.textContent=item.profit_usdt==null?"—":`${pnl>=0?"+":""}${pnl.toFixed(2)} USDT`;cells.push(profit);
+  const time=document.createElement("span");time.className="time-cell";time.dataset.timestamp=item.created_at||"";time.textContent=timeAgo(item.created_at);cells.push(time);
+  cells.forEach(node=>{const td=document.createElement("td");td.appendChild(node);tr.appendChild(td);});
+  body.appendChild(tr);
+ });
+ const pill=document.querySelector(".global-history .REAL-pill, .global-history .live-pill");
+ if(pill){pill.className="live-pill";pill.textContent="LIVE · VERIFIED RECORDS";}
+}
+async function startGlobalActivityFeed(){
+ const body=document.getElementById("globalHistoryRows");
+ if(!body)return;
+ if(!supabaseClient){
+  renderDemoGlobalActivity();
+  setInterval(renderDemoGlobalActivity,20000);
+  return;
+ }
+ const columns="id,display_name,country_name,country_flag,activity_type,amount_usdt,profit_usdt,created_at";
+ try{
+  const {data,error}=await supabaseClient.from("global_activity_feed")
+   .select(columns).order("created_at",{ascending:false}).limit(25);
+  if(error)throw error;
+  if(data&&data.length)renderVerifiedGlobalActivity(data);
+  else{
+   renderDemoGlobalActivity();
+   setInterval(renderDemoGlobalActivity,20000);
+  }
+ }catch(error){
+  renderDemoGlobalActivity();
+  setInterval(renderDemoGlobalActivity,20000);
+  console.warn("Global activity feed:",error.message);
+ }
+ // When verified rows arrive, replace the demo rows with verified database rows.
+ supabaseClient.channel("global-activity-live")
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"global_activity_feed"},()=>{
+    supabaseClient.from("global_activity_feed").select(columns).order("created_at",{ascending:false}).limit(25)
+      .then(({data,error})=>{if(!error&&data&&data.length)renderVerifiedGlobalActivity(data);});
+  }).subscribe();
+ setInterval(()=>{
+  document.querySelectorAll("#globalHistoryRows [data-timestamp]").forEach(el=>{
+   el.textContent=timeAgo(el.dataset.timestamp);
+  });
+ },30000);
+}
+
+async function run(){
+ await initSupabase();
+ document.getElementById("app").innerHTML=shell();
+ const content=$("#content");
+ content.innerHTML=page==="dashboard"?dashboard():page==="trade"?trade():generic(page);
+ if(page==="dashboard") startGlobalActivityFeed();
+ $("#menuOpen")?.addEventListener("click",()=>$("#drawer").classList.add("open"));
+ $("#drawerClose")?.addEventListener("click",()=>$("#drawer").classList.remove("open"));
+ $("#drawerX")?.addEventListener("click",()=>$("#drawer").classList.remove("open"));
+ document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("#investAmount").value=b.dataset.amount;}));
+ $("#activateBot")?.addEventListener("click",async()=>{
+   const amount=Number($("#investAmount").value), strategy=$("#botStrategy").value;
+   if(!Number.isFinite(amount)||amount<=0){toast("Enter a valid USDT amount.");return;}
+   if(!supabaseClient||!currentUser){toast("Please sign in to your account before submitting this request.");return;}
+   try{const {error}=await supabaseClient.from("bot_activation_requests").insert({user_id:currentUser.id,amount_usdt:amount,strategy,status:"pending"});if(error)throw error;$("#requestStatus").textContent="Pending review";$("#botState").textContent="REQUESTED";toast("Activation request submitted for review.");}
+   catch(e){toast("Request could not be submitted: "+e.message);}
+ });
+ $("#genericSubmit")?.addEventListener("click",()=>toast("This feature is being prepared and is not available just yet. Please check back soon."));
+}
+function toast(msg){const old=$(".toast");old?.remove();const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4200);}
+run();
+
+</script>
+</body></html>

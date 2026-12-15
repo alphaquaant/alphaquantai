@@ -1,0 +1,407 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04110b">
+<title>AlphaQuantAI | Profile</title>
+<style>
+:root{--bg:#04100a;--panel:#071a10;--panel2:#0a2416;--line:#16452c;--green:#13e887;--green2:#00b968;--text:#effff5;--muted:#91ad9c;--red:#ff6677;--gold:#f3d16c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 78% -10%,#124529 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:246px;padding:18px 13px;background:linear-gradient(180deg,#06170e,#031009);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:0 9px 18px;border-bottom:1px solid #153b27}
+.logo-mark{font-size:38px;font-weight:1000;line-height:1;color:var(--green);text-shadow:0 0 20px #0f8}
+.logo-name{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.logo-name span{color:var(--green)}
+.logo small{display:block;color:#9bb5a5;font-size:10px}
+.user-mini{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:#0a2115;min-width:0;overflow:hidden}
+.user-row{min-width:0;display:flex;align-items:center;gap:10px}
+.user-row>div:last-child{min-width:0;flex:1;overflow:hidden}
+.user-mini b,.user-mini small{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#163d29;font-size:22px}
+.user-mini small{color:var(--muted)}
+.nav{display:grid;gap:4px}
+.nav a{padding:10px 11px;border-radius:10px;color:#d9e9df;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#0edc7d,#087a48);color:#001b0d;box-shadow:0 0 17px #00dc7540;font-weight:800}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;padding:13px 10px;color:#91ad9c;font-size:11px}
+.main{margin-left:246px;min-height:100vh;padding:0 22px 32px;min-width:0}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #153b27}
+.ticker{display:flex;gap:9px;overflow:hidden;flex:1;min-width:0}
+.ticker-item{min-width:140px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:#071a10;font-size:11px}
+.ticker-item b{display:block;font-size:12px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.hamb{background:#0a2115;border:1px solid var(--line);color:white;border-radius:11px;padding:9px 12px;cursor:pointer}
+.hamb{display:none}
+.content{max-width:1250px;margin:auto;padding-top:20px;min-width:0}
+.section-title{font-size:26px;margin:4px 0 5px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+.page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.page-grid>*{min-width:0}
+.card{background:linear-gradient(145deg,#0b2417,#06170e);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 10px 32px #0003;min-width:0}
+.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.card h2 i{font-style:normal;color:var(--green);font-size:20px}
+.field{margin:10px 0}
+.field label{display:block;color:#bdd4c5;font-size:12px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#04130b;border:1px solid #28543b;border-radius:10px;padding:12px;color:white;outline:none;min-width:0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.field textarea{resize:vertical;min-height:90px}
+.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(100deg,#1df69a,#00a95f);color:#00210f;font-weight:900;cursor:pointer}
+.btn.secondary{background:#102d1d;border:1px solid #286143;color:#dfffea;box-shadow:none}
+.btn.danger{background:#35151a;border:1px solid #883743;color:#ffdce1}
+.btn.full{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.metric-list{display:grid;gap:0;min-width:0}
+.metric-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #153b27;min-width:0;align-items:flex-start}
+.metric-row:last-child{border:0}
+.metric-row span{min-width:0;flex:0 1 35%;overflow-wrap:anywhere}
+.metric-row b{color:var(--green);text-align:right;min-width:0;max-width:65%;flex:1 1 65%;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.muted{color:var(--muted)}
+.notice{padding:12px;border:1px solid #66551c;background:#2b2510;color:#e9d99e;border-radius:12px;font-size:12px;margin-top:12px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #16864e;border-radius:99px;background:#062b18;color:#a6ffcb;font-weight:800;font-size:12px}
+.message{display:none;padding:11px 13px;border-radius:10px;margin:0 0 14px;background:#102d1d;border:1px solid #286143;color:#dfffea}
+.message.show{display:block}
+.message.error{background:#35151a;border-color:#883743;color:#ffdce1}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #183b28;font-size:12px}
+th{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.mobile-drawer{display:none}
+.foot{text-align:center;color:#688675;font-size:11px;padding:22px}
+@media(max-width:1100px){.ticker-item{min-width:120px}}
+@media(max-width:760px){
+.sidebar{display:none}
+.main{margin:0;padding:0 12px 100px}
+.topbar{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 0}
+.hamb{display:block;font-size:20px}
+.ticker{order:3;flex-basis:100%;width:100%}
+.top-actions{margin-left:auto}
+.ticker-item{min-width:118px}
+.content{padding-top:14px}
+.page-grid{grid-template-columns:1fr}
+.section-title{font-size:23px}
+.card{padding:14px}
+.mobile-drawer{display:block;position:fixed;inset:0;z-index:80;pointer-events:none}
+.mobile-drawer.open{pointer-events:auto}
+.drawer-shade{position:absolute;inset:0;background:#0009;opacity:0;transition:.25s}
+.mobile-drawer.open .drawer-shade{opacity:1}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;height:100dvh;width:min(320px,86vw);overflow:auto;background:#06170e;border-left:1px solid #1c7043;padding:17px;transform:translateX(105%);transition:.28s}
+.mobile-drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.drawer-panel .nav a{padding:12px}
+.mobile-bottom{position:fixed;z-index:40;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:2px;background:#04150c;border-top:1px solid #1c5936;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+.mobile-bottom a{display:grid;justify-items:center;gap:2px;font-size:10px;color:#a9c2b2;min-width:0;flex:1}
+.mobile-bottom a span{font-size:19px}
+.mobile-bottom a.active{color:var(--green)}
+}
+@media(min-width:761px){.mobile-bottom,.mobile-drawer,.hamb{display:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="profile">
+<div id="app"></div>
+<script>
+window.AQ_CONFIG={
+ supabaseUrl:"https://rsdiskjekpssctbkqiud.supabase.co",
+ supabaseAnonKey:"sb_publishable_Phsly2EjK_5ibK_jvGWlsQ_Xb2T8wIb"
+};
+
+const NAV=[
+["dashboard.html","Dashboard","⌂"],
+["trade.html","AI Bot Trading","▣"],
+["manual.html","Manual Trading","⌁"],
+["spot.html","Spot Trading","◈"],
+["deposit.html","Deposit","↓"],
+["withdraw.html","Withdraw","↑"],
+["investment.html","My Investment","◇"],
+["income.html","Income History","▤"],
+["transactions.html","Transactions","⇄"],
+["referral.html","Referral Program","♧"],
+["rewards.html","Rewards & Bonuses","☆"],
+["reports.html","Reports","▥"],
+["profile.html","Profile","◉"],
+["settings.html","Settings","⚙"],
+["support.html","Support","☏"]
+];
+
+const page="profile";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let sb=null,user=null,profile=null,wallet=null;
+
+function navLink([href,label,icon]){
+ return `<a href="${href}" class="${page===href.replace(".html","")?"active":""}"><span class="nav-icon">${icon}</span>${label}</a>`;
+}
+
+function shell(){
+ const nav=NAV.map(navLink).join("");
+ const mobile=[NAV[0],NAV[1],NAV[7],NAV[8],NAV[12]].map(([h,l,i])=>
+ `<a href="${h}" class="${page===h.replace(".html","")?"active":""}"><span>${i}</span>${l}</a>`).join("");
+
+ return `<div class="shell">
+ <aside class="sidebar">
+  <div class="logo"><div class="logo-mark">A</div><div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div></div>
+  <div class="user-mini"><div class="user-row"><div class="avatar">◉</div><div><b id="sideName">Loading profile</b><small id="sideEmail">Checking account...</small></div></div></div>
+  <nav class="nav">${nav}</nav>
+  <div class="side-bottom">AlphaQuantAI · Trading involves risk.</div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="logo"><div class="logo-mark" style="font-size:29px">A</div><div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div></div>
+   <div class="ticker">
+    <div class="ticker-item"><b>🟡 XAUUSD</b>Market preview</div>
+    <div class="ticker-item"><b>🇮🇳 NIFTY50</b>Market preview</div>
+    <div class="ticker-item"><b>₿ BTCUSDT</b>Market preview</div>
+   </div>
+   <div class="top-actions"><a class="icon-btn" href="support.html">☏</a><button class="hamb" id="menuOpen" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main class="content">
+   <h1 class="section-title">My Profile</h1>
+   <p class="section-sub">View your account details, manage your password and send profile-change requests to Admin.</p>
+   <div id="message" class="message" role="status"></div>
+   <div id="profileContent"><section class="card"><p class="muted">Loading your secure account details...</p></section></div>
+   <div class="foot">© AlphaQuantAI · Keep your login credentials private.</div>
+  </main>
+ </main>
+
+ <div class="mobile-drawer" id="drawer">
+  <div class="drawer-shade" id="drawerClose"></div>
+  <div class="drawer-panel"><div class="drawer-head"><div class="logo-name">AlphaQuant<span>AI</span></div><button class="icon-btn" id="drawerX">✕</button></div><nav class="nav">${nav}</nav></div>
+ </div>
+ <nav class="mobile-bottom">${mobile}</nav>
+ </div>`;
+}
+
+function showMessage(msg,isError=false){
+ const el=$("#message");
+ el.textContent=msg;
+ el.className="message show"+(isError?" error":"");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function money(v){
+ return Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function profileMarkup(){
+ const meta=user.user_metadata||{};
+ const full=profile?.full_name||meta.full_name||"Not provided";
+ const uname=profile?.username||meta.username||"Not assigned";
+ const referral=profile?.referral_code||"Not assigned";
+ const phone=profile?.phone||meta.phone||user.phone||"Not provided";
+ const created=user.created_at?new Date(user.created_at).toLocaleString():"Not available";
+ const balance=wallet===null?"Unavailable":money(wallet)+" USD";
+
+ return `<section class="page-grid">
+ <div class="card">
+  <h2><i>◉</i> Account Details</h2>
+  <div class="metric-list">
+   <div class="metric-row"><span>Full name</span><b>${esc(full)}</b></div>
+   <div class="metric-row"><span>Username</span><b>${esc(uname)}</b></div>
+   <div class="metric-row"><span>Email</span><b>${esc(user.email||"Not available")}</b></div>
+   <div class="metric-row"><span>Phone</span><b>${esc(phone)}</b></div>
+   <div class="metric-row"><span>Referral code</span><b>${esc(referral)}</b></div>
+   <div class="metric-row"><span>Account created</span><b>${esc(created)}</b></div>
+   <div class="metric-row"><span>User ID</span><b class="small">${esc(user.id)}</b></div>
+   <div class="metric-row"><span>Wallet balance</span><b>${esc(balance)}</b></div>
+   <div class="metric-row"><span>Authentication</span><b class="status">Connected</b></div>
+  </div>
+  <div class="notice">Account information is read from your signed-in Supabase account and profile record. Fields not stored in your account are shown as Not provided.</div>
+ </div>
+
+ <div class="card">
+  <h2><i>⚿</i> Change Password</h2>
+  <p class="muted small">Use a strong password with at least 8 characters. Supabase may require email confirmation or additional security checks.</p>
+  <form id="passwordForm">
+   <div class="field"><label>New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter new password"></div>
+   <div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter new password"></div>
+   <button class="btn full" type="submit">Update Password</button>
+  </form>
+  <div class="notice">For security, this form does not ask for or store your current password. Never share your password or OTP with anyone.</div>
+  <button class="btn danger full" id="logoutBtn" style="margin-top:14px">Log Out</button>
+ </div>
+
+ <div class="card">
+  <h2><i>✎</i> Request a Profile Change</h2>
+  <p class="muted small">Aap kya change karwana chahte hain aur kyun? Request Admin ko review ke liye jayegi. Approval se pehle account details change nahi hongi.</p>
+  <form id="changeForm">
+   <div class="field"><label>What do you want to change?</label><select id="changeField" required><option value="">Select a field</option><option>Full name</option><option>Username</option><option>Email address</option><option>Phone number</option><option>Referral details</option><option>Other account detail</option></select></div>
+   <div class="field"><label>Current value (if applicable)</label><input id="currentValue" maxlength="300" placeholder="Enter current detail"></div>
+   <div class="field"><label>What should it be changed to?</label><input id="requestedValue" maxlength="500" required placeholder="Enter requested new detail"></div>
+   <div class="field"><label>Why do you need this change?</label><textarea id="changeReason" maxlength="1500" required placeholder="Explain the reason for your request"></textarea></div>
+   <button class="btn full" type="submit">Send Change Request to Admin</button>
+  </form>
+  <div class="notice">Do not enter passwords, OTPs, card details or private keys in this request.</div>
+ </div>
+
+ <div class="card">
+  <h2><i>▤</i> My Change Request History</h2>
+  <div id="requestHistory" class="muted small">Loading request history...</div>
+ </div>
+ </section>`;
+}
+
+async function loadData(){
+ if(!window.supabase?.createClient) throw new Error("Supabase library did not load.");
+
+ sb=window.supabase.createClient(AQ_CONFIG.supabaseUrl,AQ_CONFIG.supabaseAnonKey);
+
+ const {data,error}=await sb.auth.getUser();
+ if(error) throw error;
+ user=data.user;
+
+ if(!user){
+  $("#profileContent").innerHTML='<section class="card"><h2>Login required</h2><p class="muted">Please sign in to view your profile.</p><a class="btn" href="login.html">Go to Login</a></section>';
+  return;
+ }
+
+ // IMPORTANT: fetch the complete profile row, including username and phone.
+ const p=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
+
+ if(p.error){
+  console.error("Profile query failed:",p.error);
+  throw new Error("Profile details could not be fetched  "+p.error.message);
+ }
+
+ profile=p.data||null;
+
+ if(!profile){
+  console.warn("No public.profiles row found for authenticated user:",user.id);
+ }
+
+ const w=await sb.from("wallet_balances").select("balance_usd").eq("user_id",user.id).maybeSingle();
+ if(w.error) console.warn("Wallet query:",w.error.message);
+ wallet=w.data?.balance_usd==null?null:Number(w.data.balance_usd);
+
+ $("#profileContent").innerHTML=profileMarkup();
+ $("#sideName").textContent=profile?.full_name||user.email||"Account";
+ $("#sideEmail").textContent=user.email||"Signed in";
+
+ await loadHistory();
+}
+
+async function loadHistory(){
+ const el=$("#requestHistory");
+ const {data,error}=await sb.from("profile_change_requests")
+ .select("id,field_name,current_value,requested_value,reason,status,admin_note,created_at,updated_at")
+ .eq("user_id",user.id)
+ .order("created_at",{ascending:false})
+ .limit(30);
+
+ if(error){
+  el.textContent="History unavailable: "+error.message;
+  return;
+ }
+
+ if(!data?.length){
+  el.innerHTML='<div class="empty">No profile change requests yet.</div>';
+  return;
+ }
+
+ el.innerHTML=`<div class="table-wrap"><table>
+ <thead><tr><th>Field</th><th>Requested change</th><th>Status</th><th>Date</th><th>Admin note</th></tr></thead>
+ <tbody>${data.map(r=>`<tr>
+ <td>${esc(r.field_name)}</td>
+ <td>${esc(r.requested_value)}</td>
+ <td>${esc(r.status)}</td>
+ <td>${esc(new Date(r.created_at).toLocaleString())}</td>
+ <td>${esc(r.admin_note||"—")}</td>
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+function wire(){
+ $("#menuOpen")?.addEventListener("click",()=>$("#drawer").classList.add("open"));
+ $("#drawerClose")?.addEventListener("click",()=>$("#drawer").classList.remove("open"));
+ $("#drawerX")?.addEventListener("click",()=>$("#drawer").classList.remove("open"));
+
+ $("#passwordForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const a=$("#newPassword").value;
+  const b=$("#confirmPassword").value;
+
+  if(a.length<8) return showMessage("Password must be at least 8 characters.",true);
+  if(a!==b) return showMessage("Passwords do not match.",true);
+
+  const btn=e.submitter;
+  btn.disabled=true;
+  btn.textContent="Updating...";
+
+  const {error}=await sb.auth.updateUser({password:a});
+
+  btn.disabled=false;
+  btn.textContent="Update Password";
+
+  if(error) showMessage("Password update failed: "+error.message,true);
+  else{
+   $("#passwordForm").reset();
+   showMessage("Password updated successfully. Follow any confirmation prompt from Supabase.");
+  }
+ });
+
+ $("#changeForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const field=$("#changeField").value;
+  const current=$("#currentValue").value.trim();
+  const requested=$("#requestedValue").value.trim();
+  const reason=$("#changeReason").value.trim();
+
+  if(!field||!requested||!reason) return showMessage("Please complete all required fields.",true);
+
+  const btn=e.submitter;
+  btn.disabled=true;
+  btn.textContent="Submitting...";
+
+  const {error}=await sb.from("profile_change_requests").insert({
+   user_id:user.id,
+   field_name:field,
+   current_value:current||null,
+   requested_value:requested,
+   reason,
+   status:"pending"
+  });
+
+  btn.disabled=false;
+  btn.textContent="Send Change Request to Admin";
+
+  if(error) showMessage("Request could not be sent: "+error.message,true);
+  else{
+   $("#changeForm").reset();
+   showMessage("Your change request has been sent to Admin for review.");
+   await loadHistory();
+  }
+ });
+
+ $("#logoutBtn")?.addEventListener("click",async()=>{
+  if(!confirm("Are you sure you want to log out?")) return;
+  const {error}=await sb.auth.signOut();
+  if(error) showMessage("Logout failed: "+error.message,true);
+  else location.href="login.html";
+ });
+}
+
+async function start(){
+ document.querySelector("#app").innerHTML=shell();
+ wire();
+
+ try{
+  await loadData();
+ }catch(e){
+  console.error(e);
+  $("#profileContent").innerHTML=`<section class="card"><h2>Unable to load profile</h2><p class="muted">${esc(e.message)}</p><p class="small">Check your internet connection .</p></section>`;
+ }
+}
+
+start();
+</script>
+</body>
+</html>

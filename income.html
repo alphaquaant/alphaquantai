@@ -1,0 +1,968 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04110a">
+<title>AlphaQuantAI | Income History</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#04100a;
+ --panel:#081b11;
+ --panel2:#0b2417;
+ --line:#17452d;
+ --green:#13e887;
+ --green2:#08b96b;
+ --text:#effff5;
+ --muted:#91ad9c;
+ --danger:#ff8995;
+}
+*{box-sizing:border-box}
+html,body{
+ margin:0;
+ width:100%;
+ min-height:100%;
+ overflow-x:hidden;
+}
+body{
+ background:radial-gradient(ellipse at 75% -10%,#124529 0%,transparent 35%),var(--bg);
+ color:var(--text);
+ font-family:Inter,system-ui,Arial,sans-serif;
+ font-size:14px;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+
+/* DESKTOP SIDEBAR */
+.sidebar{
+ position:fixed;
+ top:0;left:0;bottom:0;
+ width:245px;
+ padding:17px 13px;
+ background:#06170e;
+ border-right:1px solid var(--line);
+ display:flex;
+ flex-direction:column;
+ z-index:50;
+ overflow-y:auto;
+}
+.brand{
+ font-size:22px;
+ font-weight:900;
+ padding:8px 10px 18px;
+ border-bottom:1px solid var(--line);
+}
+.brand span{color:var(--green)}
+.brand small{
+ display:block;
+ font-size:10px;
+ font-weight:400;
+ color:var(--muted);
+}
+.user-box{
+ margin:15px 0;
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:13px;
+ background:var(--panel);
+ overflow-wrap:anywhere;
+}
+.user-box small{color:var(--muted)}
+.desktop-nav{
+ display:grid;
+ gap:4px;
+}
+.desktop-nav a{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:11px 10px;
+ border-radius:10px;
+ color:#d9e9df;
+ font-size:13px;
+ transition:.2s;
+}
+.desktop-nav a:hover,
+.desktop-nav a.active{
+ background:linear-gradient(90deg,#0edc7d,#087a48);
+ color:#001b0d;
+ font-weight:800;
+}
+
+/* MAIN */
+.main{
+ margin-left:245px;
+ min-height:100vh;
+ width:calc(100% - 245px);
+ padding:0 24px 25px;
+}
+.topbar{
+ min-height:70px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ border-bottom:1px solid var(--line);
+}
+.market-list{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.market-item{
+ border:1px solid var(--line);
+ background:var(--panel);
+ padding:8px 11px;
+ border-radius:10px;
+ font-size:11px;
+ color:var(--muted);
+}
+.market-item b{
+ color:var(--text);
+ display:block;
+ font-size:12px;
+}
+.content{
+ width:100%;
+ max-width:1400px;
+ margin:0 auto;
+ padding-top:25px;
+}
+h1{
+ font-size:27px;
+ margin:0 0 5px;
+}
+.subtitle{
+ color:var(--muted);
+ margin:0 0 20px;
+}
+.message{
+ padding:13px 15px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--panel);
+ color:#b9d9c6;
+ margin:14px 0;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+.message.error{
+ border-color:#82404a;
+ background:#2a1016;
+ color:#ffc1c8;
+}
+
+/* SUMMARY CARDS */
+.summary-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+ margin:16px 0;
+}
+.card{
+ min-width:0;
+ background:linear-gradient(145deg,#0b2417,#06170e);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:18px;
+}
+.card-title{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:12px;
+}
+.amount{
+ color:var(--green);
+ font-size:25px;
+ font-weight:900;
+ overflow-wrap:anywhere;
+}
+.card-note{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
+
+/* INCOME TABLE */
+.history-card{
+ margin-top:16px;
+ padding:18px;
+}
+.history-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+}
+.history-title{
+ font-size:17px;
+ font-weight:800;
+}
+.refresh-btn{
+ border:1px solid var(--line);
+ background:#0a2115;
+ color:white;
+ padding:10px 15px;
+ border-radius:10px;
+}
+.refresh-btn:hover{
+ border-color:var(--green);
+ color:var(--green);
+}
+.refresh-btn:disabled{
+ opacity:.6;
+ cursor:wait;
+}
+.table-wrap{width:100%}
+table{
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+}
+th,td{
+ padding:14px 10px;
+ text-align:left;
+ border-bottom:1px solid #183b28;
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+th{
+ color:var(--muted);
+ font-weight:600;
+}
+.positive{
+ color:var(--green);
+ font-weight:800;
+}
+.status{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:30px;
+ background:#103d25;
+ color:#7dffb4;
+ font-size:11px;
+ white-space:nowrap;
+}
+.empty{
+ text-align:center;
+ padding:30px 12px;
+ color:var(--muted);
+}
+
+/* EMPTY STATE */
+.no-records{
+ text-align:center;
+ padding:35px 15px;
+}
+.empty-icon{
+ font-size:38px;
+ color:var(--green);
+ margin-bottom:10px;
+}
+.no-records h3{
+ color:var(--text);
+ margin:8px 0;
+ font-size:19px;
+}
+.no-records p{
+ color:var(--muted);
+ margin:6px 0;
+}
+.trade-now-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ margin-top:17px;
+ padding:12px 25px;
+ border-radius:10px;
+ background:var(--green);
+ color:#04100a;
+ font-weight:900;
+}
+.trade-now-btn:hover{background:#0bc875}
+
+/* FOOTER */
+.footer{
+ text-align:center;
+ color:#688675;
+ font-size:11px;
+ padding:25px 10px;
+}
+
+/* MOBILE NAV */
+.mobile-nav{
+ display:none;
+}
+
+/* TABLET */
+@media(max-width:1050px){
+ .sidebar{width:205px}
+ .main{
+  margin-left:205px;
+  width:calc(100% - 205px);
+  padding-left:16px;
+  padding-right:16px;
+ }
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-item{padding:7px 9px}
+}
+
+/* MOBILE */
+@media(max-width:760px){
+ html,body{
+  width:100%;
+  overflow-x:hidden;
+ }
+ .sidebar{display:none}
+ .main{
+  margin:0;
+  width:100%;
+  padding:0 12px calc(90px + env(safe-area-inset-bottom));
+ }
+ .topbar{
+  min-height:auto;
+  padding:13px 0;
+  align-items:flex-start;
+  flex-direction:column;
+ }
+ .topbar .brand{
+  padding:0;
+  border:0;
+  font-size:20px;
+ }
+ .market-list{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+ }
+ .market-item{
+  min-width:0;
+  text-align:center;
+  padding:7px 3px;
+  font-size:9px;
+ }
+ .market-item b{font-size:10px}
+ .content{padding-top:19px}
+ h1{font-size:23px}
+ .subtitle{font-size:12px;line-height:1.6}
+ .summary-grid{
+  grid-template-columns:1fr;
+  gap:10px;
+ }
+ .card{padding:15px}
+ .amount{font-size:23px}
+ .history-card{padding:14px}
+ .history-header{
+  align-items:stretch;
+  flex-direction:column;
+ }
+ .refresh-btn{width:100%}
+
+ /* Turn each transaction row into a mobile card */
+ .table-wrap{width:100%}
+ table,thead,tbody,tr,th,td{
+  display:block;
+  width:100%;
+ }
+ thead{display:none}
+ table{table-layout:auto}
+ tbody tr{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 12px;
+  margin-bottom:10px;
+  background:#071a10;
+ }
+ tbody td{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #183b28;
+  text-align:right;
+  font-size:12px;
+ }
+ tbody td:last-child{border-bottom:0}
+ tbody td::before{
+  content:attr(data-label);
+  color:var(--muted);
+  font-weight:600;
+  text-align:left;
+  flex:0 0 35%;
+ }
+ tbody td.empty{
+  display:block;
+  text-align:center;
+ }
+ tbody td.empty::before{display:none}
+ .no-records{padding:25px 8px}
+ .no-records p{font-size:12px;line-height:1.6}
+ .mobile-nav{
+  position:fixed;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:1000;
+  background:#04150c;
+  border-top:1px solid var(--line);
+  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+ }
+ .mobile-nav a{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  color:#a9c2b2;
+  font-size:9px;
+  text-align:center;
+  white-space:nowrap;
+ }
+ .mobile-nav a span{font-size:19px;line-height:1.2}
+ .mobile-nav a.active{
+  color:var(--green);
+  font-weight:800;
+ }
+ .footer{font-size:10px;padding:20px 5px}
+}
+
+/* VERY SMALL PHONES */
+@media(max-width:360px){
+ .main{padding-left:9px;padding-right:9px}
+ h1{font-size:21px}
+ .mobile-nav a{font-size:8px}
+ .mobile-nav a span{font-size:17px}
+ .amount{font-size:21px}
+ .market-item b{font-size:9px}
+}
+
+/* Exact dashboard navigation styling */
+.logo{display:flex;align-items:center;gap:10px;padding:0 9px 18px;border-bottom:1px solid #153b27}
+.logo-mark{font-size:38px;font-weight:1000;line-height:1;color:var(--green);text-shadow:0 0 20px #0f8}
+.logo-name{font-size:20px;font-weight:900;letter-spacing:-.5px}
+.logo-name span{color:var(--green)}
+.logo small{display:block;color:#9bb5a5;font-size:10px}
+.user-mini{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:#0a2115}
+.user-row{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#163d29;font-size:22px}
+.user-mini small{color:var(--muted)}
+.nav{display:grid;gap:4px}
+.nav a{padding:10px 11px;border-radius:10px;color:#d9e9df;display:flex;gap:12px;align-items:center;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#0edc7d,#087a48);color:#001b0d;box-shadow:0 0 17px #00dc7540;font-weight:800}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;padding:13px 10px;color:#91ad9c;font-size:11px}
+.ticker{display:flex;gap:9px;overflow:hidden;flex:1}
+.ticker-item{min-width:140px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:#071a10;font-size:11px}
+.ticker-item b{display:block;font-size:12px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.hamb{background:#0a2115;border:1px solid var(--line);color:white;border-radius:11px;padding:9px 12px;cursor:pointer}
+.hamb{display:none}
+.mobile-drawer{display:none}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:65px;padding:10px 0;flex-wrap:wrap;flex-direction:row;align-items:center}
+ .topbar .logo{padding:0;border:0}
+ .hamb{display:block;font-size:20px}
+ .ticker{order:3;flex-basis:100%;width:100%;overflow:hidden}
+ .ticker-item{min-width:0;flex:1;padding:7px 5px;text-align:center;font-size:9px}
+ .ticker-item b{font-size:10px}
+ .top-actions{margin-left:auto}
+ .mobile-nav{display:none!important}
+ .mobile-bottom{position:fixed;z-index:9998;bottom:0;left:0;right:0;width:100%;display:flex;justify-content:space-around;gap:0;background:#04150c;border-top:1px solid #1c5936;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #0008}
+ .mobile-bottom a{display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px;text-align:center;white-space:normal;overflow-wrap:anywhere;color:#a9c2b2;font-size:clamp(8px,2.5vw,10px);line-height:1.15}
+ .mobile-bottom a span{display:block;font-size:19px;line-height:1}
+ .mobile-bottom a.active{color:var(--green);font-weight:900}
+ .mobile-drawer{display:block;position:fixed;inset:0;z-index:10000;pointer-events:none}
+ .mobile-drawer.open{pointer-events:auto}
+ .drawer-shade{position:absolute;inset:0;background:#0009;opacity:0;transition:.25s}
+ .mobile-drawer.open .drawer-shade{opacity:1}
+ .drawer-panel{position:absolute;top:0;right:0;height:100%;height:100dvh;width:min(320px,86vw);overflow-y:auto;background:#06170e;border-left:1px solid #1c7043;padding:17px;transform:translateX(105%);transition:.28s}
+ .mobile-drawer.open .drawer-panel{transform:translateX(0)}
+ .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+ .drawer-panel .nav a{padding:12px}
+}
+@media(min-width:761px){.mobile-bottom,.mobile-drawer,.hamb{display:none!important}}
+
+</style>
+</head>
+
+<body>
+
+<!-- DASHBOARD-MATCHING DESKTOP SIDEBAR -->
+<aside class="sidebar">
+ <div class="logo">
+  <div class="logo-mark">A</div>
+  <div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div>
+ </div>
+ <div class="user-mini">
+  <div class="user-row"><div class="avatar">◉</div><div><b id="sideName">Welcome</b><br><small id="sideStatus">Checking account...</small></div></div>
+ </div>
+ <nav class="nav" id="desktopNav"></nav>
+ <div class="side-bottom">AlphaQuantAI · Trading involves risk.</div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+ <header class="topbar">
+  <div class="logo">
+   <div class="logo-mark" style="font-size:29px">A</div>
+   <div><div class="logo-name">AlphaQuant<span>AI</span></div><small>AI Quant Trading Ecosystem</small></div>
+  </div>
+  <div class="ticker" aria-label="Illustrative market prices">
+   <div class="ticker-item"><b>🟡 XAUUSD</b>Market preview</div>
+   <div class="ticker-item"><b>🇮🇳 NIFTY50</b>Market preview</div>
+   <div class="ticker-item"><b>₿ BTCUSDT</b>Market preview</div>
+  </div>
+  <div class="top-actions">
+   <button class="icon-btn" type="button" title="Notifications">♧</button>
+   <a class="icon-btn" href="support.html">☏</a>
+   <button class="hamb" id="menuOpen" type="button" aria-label="Open menu">☰</button>
+  </div>
+ </header>
+
+ <div class="content">
+
+  <h1>Income History</h1>
+  <p class="subtitle">
+   Review your verified income transactions and account records.
+  </p>
+
+  <div id="pageMessage" class="message" role="status">
+   Checking your account information...
+  </div>
+
+  <!-- SUMMARY -->
+  <section class="summary-grid">
+
+   <div class="card">
+    <div class="card-title">Total Verified Income</div>
+    <div class="amount" id="totalIncome">—</div>
+    <div class="card-note">Completed profit credits</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Completed Records</div>
+    <div class="amount" id="recordCount">—</div>
+    <div class="card-note">Verified transactions</div>
+   </div>
+
+   <div class="card">
+    <div class="card-title">Account Wallet</div>
+    <div class="amount" id="walletBalance">—</div>
+    <div class="card-note">Recorded wallet balance</div>
+   </div>
+
+  </section>
+
+  <!-- HISTORY -->
+  <section class="card history-card">
+
+   <div class="history-header">
+    <div class="history-title">Income Transactions</div>
+    <button class="refresh-btn" id="refreshBtn">
+     ↻ Refresh Records
+    </button>
+   </div>
+
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Date</th>
+       <th>Description</th>
+       <th>Reference</th>
+       <th>Amount</th>
+       <th>Status</th>
+      </tr>
+     </thead>
+
+     <tbody id="incomeRows">
+      <tr>
+       <td colspan="5" class="empty">Loading records...</td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+
+   <div id="emptyMessage" hidden></div>
+
+  </section>
+
+ </div>
+
+ <footer class="footer">
+  © AlphaQuantAI · Records are displayed from account data.
+  Trading involves risk. Returns are not guaranteed.
+ </footer>
+
+</main>
+
+<!-- DASHBOARD-MATCHING MOBILE DRAWER + BOTTOM NAV -->
+<div class="mobile-drawer" id="drawer">
+ <div class="drawer-shade" id="drawerClose"></div>
+ <div class="drawer-panel">
+  <div class="drawer-head"><div class="logo-name">AlphaQuant<span>AI</span></div><button class="icon-btn" id="drawerX" type="button">✕</button></div>
+  <nav class="nav" id="drawerNav"></nav>
+ </div>
+</div>
+<nav class="mobile-bottom" id="mobileNav"></nav>
+
+<script>
+/* SUPABASE CONFIGURATION
+   Keep your existing Supabase publishable key here.
+*/
+window.AQ_CONFIG={
+ supabaseUrl: "https://rsdiskjekpssctbkqiud.supabase.co",
+  supabaseAnonKey: "sb_publishable_Phsly2EjK_5ibK_jvGWlsQ_Xb2T8wIb"
+};
+
+/* NAVIGATION */
+const NAV=[
+ ["dashboard.html","Dashboard","⌂"],
+ ["trade.html","AI Bot Trading","▣"],
+ ["manual.html","Manual Trading","⌁"],
+ ["spot.html","Spot Trading","◇"],
+ ["deposit.html","Deposit","↓"],
+ ["withdraw.html","Withdraw","↑"],
+ ["investment.html","My Investment","◈"],
+ ["income.html","Income History","▤"],
+ ["transactions.html","Transactions","⇄"],
+ ["referral.html","Referral Program","♧"],
+ ["rewards.html","Rewards & Bonuses","☆"],
+ ["reports.html","Reports","▥"],
+ ["profile.html","Profile","◉"],
+ ["settings.html","Settings","⚙"],
+ ["support.html","Support","☎"]
+];
+
+const $=id=>document.getElementById(id);
+
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+}[c]));
+
+const PAGE=
+"income";
+const mobileLinks=[NAV[0],NAV[1],NAV[2],NAV[3],NAV[8],NAV[12]];
+function renderNav(){
+ const navHtml=NAV.map(([url,name,icon])=>
+  `<a href="${url}" class="${PAGE===url.replace('.html','')?'active':''}"><span class="nav-icon">${icon}</span>${name}</a>`
+ ).join("");
+ const mobileHtml=mobileLinks.map(([url,name,icon])=>
+  `<a href="${url}" class="${PAGE===url.replace('.html','')?'active':''}"><span>${icon}</span>${name}</a>`
+ ).join("");
+ $("desktopNav").innerHTML=navHtml;
+ $("drawerNav").innerHTML=navHtml;
+ $("mobileNav").innerHTML=mobileHtml;
+}
+
+/* SUPABASE */
+let client=null;
+let activeUser=null;
+
+function showMessage(message,type="normal"){
+ const el=$("pageMessage");
+ el.textContent=message;
+ el.className="message"+(type==="error"?" error":"");
+}
+
+function money(value){
+ return Number(value||0).toLocaleString("en-US",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ })+" USD";
+}
+
+async function connectSupabase(){
+
+ const cfg=window.AQ_CONFIG;
+
+ if(
+  !cfg?.supabaseUrl?.startsWith("https://")||
+  !cfg.supabaseAnonKey||
+  cfg.supabaseAnonKey.includes("YOUR_EXISTING")
+ ){
+  showMessage(
+   "Supabase configuration is incomplete. Add your existing publishable key.",
+   "error"
+  );
+  return false;
+ }
+
+ if(!window.supabase?.createClient){
+  showMessage(
+   "Supabase service could not load. Please refresh the page.",
+   "error"
+  );
+  return false;
+ }
+
+ try{
+
+  client=window.supabase.createClient(
+   cfg.supabaseUrl,
+   cfg.supabaseAnonKey
+  );
+
+  const {data,error}=await client.auth.getUser();
+
+  if(error)throw error;
+
+  if(!data?.user){
+
+   $("sideName").textContent="Guest User";
+   $("sideStatus").textContent="Sign in required";
+
+   showMessage(
+    "Please sign in to your AlphaQuantAI account to view your income history."
+   );
+
+   return false;
+  }
+
+  activeUser=data.user;
+
+  $("sideName").textContent=
+   data.user.email||"Account holder";
+
+  $("sideStatus").textContent="Securely signed in";
+
+  return true;
+
+ }catch(error){
+
+  console.error("Authentication error:",error);
+
+  showMessage(
+   "We could not verify your account session. Please sign in again.",
+   "error"
+  );
+
+  return false;
+ }
+}
+
+/* EMPTY HISTORY */
+function showEmptyHistory(){
+
+ $("incomeRows").innerHTML="";
+ $("emptyMessage").hidden=false;
+
+ $("emptyMessage").innerHTML=`
+  <div class="no-records">
+   <div class="empty-icon">▤</div>
+   <h3>No Records Found</h3>
+   <p>You haven't received any income yet.</p>
+   <p>Start trading now! Your completed income records will appear here.</p>
+   <a href="trade.html" class="trade-now-btn">
+    Trade Now →
+   </a>
+  </div>
+ `;
+}
+
+/* LOAD INCOME */
+async function loadIncome(){
+
+ $("incomeRows").innerHTML=
+  '<tr><td colspan="5" class="empty">Loading your income records...</td></tr>';
+
+ $("emptyMessage").hidden=true;
+
+ try{
+
+  const {data,error}=await client
+   .from("transactions")
+   .select("id,amount_usd,status,description,reference,created_at,balance_after_usd")
+   .eq("user_id",activeUser.id)
+   .eq("category","profit")
+   .eq("direction","credit")
+   .eq("status","completed")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  const rows=data||[];
+
+  const total=rows.reduce(
+   (sum,row)=>sum+Number(row.amount_usd||0),0
+  );
+
+  $("totalIncome").textContent=money(total);
+  $("recordCount").textContent=String(rows.length);
+
+  if(rows.length===0){
+   showEmptyHistory();
+   return true;
+  }
+
+  $("emptyMessage").hidden=true;
+
+  $("incomeRows").innerHTML=rows.map(row=>{
+
+   const date=new Date(row.created_at);
+
+   const formatted=Number.isNaN(date.getTime())
+    ?"—"
+    :date.toLocaleString();
+
+   return `
+    <tr>
+     <td data-label="Date">${esc(formatted)}</td>
+     <td data-label="Description">${esc(row.description||"Verified income")}</td>
+     <td data-label="Reference">${esc(row.reference||"—")}</td>
+     <td data-label="Amount" class="positive">+${money(row.amount_usd)}</td>
+     <td data-label="Status"><span class="status">Completed</span></td>
+    </tr>
+   `;
+
+  }).join("");
+
+  return true;
+
+ }catch(error){
+
+  console.error("Income history error:",error);
+
+  $("incomeRows").innerHTML=
+   '<tr><td colspan="5" class="empty">Unable to load income records.</td></tr>';
+
+  $("totalIncome").textContent="Unavailable";
+  $("recordCount").textContent="—";
+  $("emptyMessage").hidden=true;
+
+  return false;
+ }
+}
+
+/* LOAD WALLET */
+async function loadWallet(){
+
+ try{
+
+  const {data,error}=await client
+   .from("wallet_balances")
+   .select("balance_usd")
+   .eq("user_id",activeUser.id)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   $("walletBalance").textContent="No wallet record";
+   return false;
+  }
+
+  $("walletBalance").textContent=money(data.balance_usd);
+
+  return true;
+
+ }catch(error){
+
+  console.error("Wallet read error:",error);
+
+  $("walletBalance").textContent="Unavailable";
+
+  return false;
+ }
+}
+
+/* LOAD ACCOUNT */
+async function loadAccountData(){
+
+ showMessage("Your account is verified. Loading your records...");
+
+ const [incomeOK,walletOK]=await Promise.all([
+  loadIncome(),
+  loadWallet()
+ ]);
+
+ if(incomeOK&&walletOK){
+
+  showMessage("Your account records have been loaded successfully.");
+
+ }else if(incomeOK&&!walletOK){
+
+  showMessage(
+   "Income history loaded. Wallet information is temporarily unavailable.",
+   "error"
+  );
+
+ }else if(!incomeOK&&walletOK){
+
+  showMessage(
+   "Wallet information loaded. Income history could not be retrieved.",
+   "error"
+  );
+
+ }else{
+
+  showMessage(
+   "We could not load your account records. Please check your connection and database access policies.",
+   "error"
+  );
+ }
+}
+
+/* START */
+async function start(){
+
+ renderNav();
+ $("menuOpen")?.addEventListener("click",()=>$("drawer").classList.add("open"));
+ $("drawerClose")?.addEventListener("click",()=>$("drawer").classList.remove("open"));
+ $("drawerX")?.addEventListener("click",()=>$("drawer").classList.remove("open"));
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")$("drawer")?.classList.remove("open");
+ });
+
+ const connected=await connectSupabase();
+
+ if(!connected)return;
+
+ await loadAccountData();
+}
+
+/* REFRESH */
+$("refreshBtn").addEventListener("click",async()=>{
+
+ if(!client||!activeUser){
+  showMessage("Please sign in to refresh your account records.");
+  return;
+ }
+
+ const button=$("refreshBtn");
+
+ button.disabled=true;
+ button.textContent="Refreshing...";
+
+ try{
+  await loadAccountData();
+ }finally{
+  button.disabled=false;
+  button.textContent="↻ Refresh Records";
+ }
+});
+
+start();
+</script>
+
+</body>
+</html>
